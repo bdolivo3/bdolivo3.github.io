@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /comprar/
 Sitemap: https://selvativo.com/sitemap.xml

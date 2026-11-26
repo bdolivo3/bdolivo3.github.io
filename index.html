@@ -21,14 +21,14 @@
   <link rel="icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>window.AMAZON = {
-  sabana: 'https://www.amazon.es/dp/B0HN4R56X5',
-  amazonas: 'https://www.amazon.es/dp/B0HN4YWVG7',
-  bosques: 'https://www.amazon.es/dp/B0HN4WWD5H',
-  pinguino: 'https://www.amazon.es/dp/B0HNGZ2GXL',   
-  artico: 'https://www.amazon.es/dp/B0HNJBY893',   
-  oriente: 'https://www.amazon.es/dp/B0HPBFT1KZ',   
-  australia: 'https://www.amazon.es/dp/B0HP88J5J9',   
-  norte: 'https://www.amazon.es/dp/B0HQ1FRV9B',   
+  sabana: '/comprar/guardianes-de-la-sabana.html',
+  amazonas: '/comprar/amazonas-salvaje.html',
+  bosques: '/comprar/bosques-encantados.html',
+  pinguino: '/comprar/reino-pinguino.html',   
+  artico: '/comprar/reyes-del-artico.html',   
+  oriente: '/comprar/tesoros-de-oriente.html',   
+  australia: '/comprar/bestias-de-australia.html',   
+  norte: '/comprar/gigantes-del-norte.html',   
 };</script>  <script>(() => {
   const LIBROS = ['sabana', 'amazonas', 'norte', 'oriente', 'bosques', 'australia', 'pinguino', 'artico'];
   const pedido = new URLSearchParams(location.search).get('libro');
@@ -57,7 +57,7 @@
       <a href="jugar.html">Jugar</a>
     </nav>
     <a class="estas" href="#mundos" aria-label="El mundo en el que estás; ver los ocho"><span id="estas-libro">Guardianes de la Sabana</span></a>
-    <a class="comprar-pildora" data-comprar="corto" href="https://www.amazon.es/dp/B0HN4R56X5" target="_blank" rel="noopener">Comprar en Amazon</a>
+    <a class="comprar-pildora" data-comprar="corto" href="/comprar/guardianes-de-la-sabana.html" target="_blank" rel="noopener">Comprar en Amazon</a>
   </header>
 
   <main>
@@ -72,7 +72,7 @@
         <h1 id="titulo">Píntame con el dedo.</h1>
         <p class="que-es">Libro de animales para colorear y jugar, a partir de 6 años. 84 páginas.</p>
         <p class="quien" id="quien">El elefante, de Guardianes de la Sabana.</p>
-        <p class="acciones" id="acciones"><a class="btn btn--tinta" data-comprar href="https://www.amazon.es/dp/B0HN4R56X5" target="_blank" rel="noopener">Comprar en Amazon</a>
+        <p class="acciones" id="acciones"><a class="btn btn--tinta" data-comprar href="/comprar/guardianes-de-la-sabana.html" target="_blank" rel="noopener">Comprar en Amazon</a>
           <button class="enlace" type="button" data-accion="ver">Ver cómo queda</button></p>
       </div>
     </section>
@@ -142,7 +142,7 @@
         <img class="compra__portada" id="mitad-portada" alt="" width="800" height="1130" sizes="120px" loading="lazy">
         <div class="compra__txt">
           <p class="compra__titulo" id="mitad-libro">Guardianes de la Sabana</p>
-          <p><a class="btn" data-comprar href="https://www.amazon.es/dp/B0HN4R56X5" target="_blank" rel="noopener">Comprar en Amazon</a></p>
+          <p><a class="btn" data-comprar href="/comprar/guardianes-de-la-sabana.html" target="_blank" rel="noopener">Comprar en Amazon</a></p>
         </div>
       </div>
     </section>
@@ -209,5 +209,6 @@
   <script src="js/datos_sabana.js"></script>
   <script src="js/paginas.js"></script>  <script src="js/portada.js"></script>
   <script src="js/libro3d.js"></script>  <script>addEventListener('load', function () { var s = document.createElement('script'); s.src="js/vivo.js"; document.body.appendChild(s); });</script>  <script src="js/menu.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "51527df1780547338ad5b914a6ef2b37"}'></script>
 </body>
 </html>
