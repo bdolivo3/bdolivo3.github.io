@@ -9,19 +9,23 @@
   const ID = k => (k === 'sabana' ? 'sabana-002' : k);
   const EL = { sabana: 'the elephant', amazonas: 'the jaguar', norte: 'the grizzly bear', oriente: 'the Bengal tiger',
     bosques: 'the Iberian wolf', australia: 'the red kangaroo', pinguino: 'the emperor penguin', artico: 'the polar bear' };
-  const RANGOS = { atq: ['Attack', 25, 50], df: ['Defense', 0, 15], vel: ['Speed', 1, 10], vida: ['Life', 75, 150] };
+  const COMPARA = { sabana: 'Who is tallest, who runs fastest and who lives longest.', amazonas: 'Who is longest, who weighs the most and who lives longest.',
+    norte: 'Who is tallest, who runs fastest and who weighs the most.', oriente: 'Who is tallest, who is longest and who weighs the most.',
+    bosques: 'Who is tallest, who weighs the most and who lives longest.', australia: 'Who is tallest, who runs fastest and who lives longest.',
+    pinguino: 'Who is tallest, who dives deepest and who weighs the most.', artico: 'Who is longest, who runs or swims fastest and who lives longest.' };
+  const CAMINO = { sabana: "The zebra's path", amazonas: "The capybara's path", norte: "The bison's path",
+    oriente: "The elephant's path", bosques: "The wolf's path", australia: "The koala's path",
+    pinguino: "The Adélie penguin's path", artico: "The beluga's path" };
   const UICN = ['Least Concern', 'Near Threatened', 'Vulnerable', 'Endangered', 'Critically Endangered', 'Extinct in the Wild', 'Extinct'];
   const ESTADO = { 'Least Concern': 'is not at risk, for now', 'Near Threatened': 'is near threatened', 'Vulnerable': 'is vulnerable',
     'Endangered': 'is endangered', 'Critically Endangered': 'is critically endangered', 'Not Evaluated': 'has not been assessed yet' };
-  const TODAS = Object.values(S).flatMap(b => b.fichas);
   const may = s => s[0].toUpperCase() + s.slice(1);
   const de = el => el.replace(/^el /, 'del ').replace(/^la /, 'de la ');
-  const a_ = el => el.replace(/^el /, 'al ').replace(/^la /, 'a la ');
   function mundo(k) {
     const l = L[k], b = S[k], cod = k === 'sabana' ? '002' : l.desde;
     return { k, id: ID(k), el: EL[k], libro: l.libro, region: l.region, desde: l.desde, hasta: l.hasta,
       de: l.lema.replace(/^Twelve animals /, '').replace(/\.$/, ''), amazon: AMAZON[k] || '',
-      animal: b.fichas.find(f => f.cod === cod), rival: { el: b.rival.el, retrato: b.rival.retrato, ...TODAS.find(f => f.nombre === b.rival.nombre) },
+      animal: b.fichas.find(f => f.cod === cod), compara: COMPARA[k], camino: CAMINO[k],
       cuidar: b.cuidar, puedes: b.puedes };
   }
   let w;
@@ -43,8 +47,8 @@
   const inicial = () => [`Color me in with your ${RATON ? 'mouse' : 'finger'}.`,
     `${may(w.el)}, from ${w.libro}.`,   
     `${comprar(' btn--tinta')} <button class="enlace" type="button" data-accion="ver">See it colored in</button>`];
-  const final = () => ['First you color it in. Then you play with it.',
-    `Twelve animals ${w.de} to color and play with.`,
+  const final = () => ['First you color it in. Then you read its story.',
+    `Twelve animals ${w.de} to color in and get to know.`,
     `${comprar()} <button class="enlace" type="button" data-accion="otro">Color another world</button>`];
   texto.addEventListener('click', e => {
     const b = e.target.closest('[data-accion]'); if (!b) return;
@@ -172,17 +176,6 @@
     }
     if (e.target.closest('[data-cerrar]') || e.target === tienda) tienda.close();
   });
-  function cifras(a, abajo) {
-    $('cifras').innerHTML = Object.entries(RANGOS).map(([k, [nombre]]) =>
-      `<div class="cifra"><p class="valor" data-v="${a[k]}">${abajo ? 0 : a[k]}</p><p class="etq">${nombre}</p></div>`).join('');
-  }
-  const cuenta = (el, desde, hasta, ms) => {
-    if (QUIETO) { el.textContent = hasta; return; }
-    const t0 = performance.now();
-    const paso = t => { const p = Math.min(1, (t - t0) / ms);
-      el.textContent = Math.round(desde + (hasta - desde) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(paso); };
-    requestAnimationFrame(paso);
-  };
   let vigias = [];
   const al_llegar = (caja, hacer) => {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); hacer(); } },
@@ -190,21 +183,11 @@
     io.observe(caja); vigias.push(io);
   };
   const debajo = el => el.getBoundingClientRect().top > innerHeight * .8;
-  function vida(a) {
+  function vida() {
     vigias.forEach(io => io.disconnect()); vigias = [];
-    const carta = $('carta-viva'), frente = $('frente'), r = w.rival, golpe = Math.max(10, a.atq) - r.df;
-    const espera = !QUIETO && debajo(carta);
-    cifras(a, espera);
+    const carta = $('carta-viva'), espera = !QUIETO && debajo(carta);
     carta.classList.toggle('espera', espera); carta.classList.remove('viva');
-    al_llegar(carta, () => {
-      carta.classList.remove('espera'); carta.classList.add('viva');
-      document.querySelectorAll('#cifras .valor').forEach(v => cuenta(v, Number(v.textContent), Number(v.dataset.v), 900));
-    });
-    frente.classList.remove('viva'); $('d-b-vida').textContent = r.vida; $('d-golpe').textContent = `−${golpe}`;
-    al_llegar(frente, () => {
-      frente.classList.add('viva');
-      setTimeout(() => cuenta($('d-b-vida'), r.vida, r.vida - golpe, 700), QUIETO ? 0 : 950);
-    });
+    al_llegar(carta, () => { carta.classList.remove('espera'); carta.classList.add('viva'); });
   }
   function mundos() {
     $('lista-mundos').innerHTML = ORDEN.map(k => {
@@ -225,19 +208,14 @@
     try { sessionStorage.setItem('selvativo-libro', k); } catch (e) {}
     $('estas-libro').textContent = w.libro;
     nuevaLamina(fundido);
-    foto($('p-ficha'), `img/fichas/${w.id}.webp`); $('p-ficha').alt = `${may(w.el)}'s fact card`;
-    foto($('p-retrato'), `img/animales/${w.id}.webp`); $('p-retrato').alt = `${may(w.el)}'s portrait`;
+    foto($('p-historia'), `img/historias/${w.id}.webp`); $('p-historia').alt = `${may(w.el)}'s story`;
+    foto($('p-retrato'), `img/animales/${w.id}.webp`); $('p-retrato').alt = `${may(w.el)}'s photo`;
     foto($('p-lamina'), `img/anuncio/pinta/${w.id}.webp`); $('p-lamina').alt = `${may(w.el)}'s coloring page`;
-    $('f-nombre').textContent = a.nombre; $('f-cod').textContent = `No. ${a.cod}`;
-    $('f-rareza').textContent = a.rareza.toLowerCase();
-    $('f-estrellas').textContent = '★'.repeat(a.estrellas) + '☆'.repeat(5 - a.estrellas);
-    foto($('c-ficha'), `img/fichas/${w.id}.webp`); $('c-ficha').alt = `${may(w.el)}'s fact card, from the book`;
-    foto($('d-a-img'), `img/animales/${w.id}.webp`); $('d-a-img').alt = `${may(w.el)} with its young`;
-    foto($('d-b-img'), w.rival.retrato); $('d-b-img').alt = `${may(w.rival.el)} with its young`;
-    $('d-a-nombre').textContent = a.nombre; $('d-a-vida').textContent = a.vida; $('d-b-nombre').textContent = w.rival.nombre;
-    vida(a);
-    $('e-quien').textContent = `A hit from ${w.el} on ${w.rival.el}:`;
-    $('e-cuenta').textContent = `${a.atq} − ${w.rival.df} = ${Math.max(10, a.atq) - w.rival.df}`;
+    $('datos-sub').textContent = w.compara;
+    foto($('c-datos'), `img/datos/${k}.webp`); $('c-datos').alt = `A fact page from ${w.libro}`;
+    vida();
+    [74, 75, 78].forEach(p => foto($(`j-${p}`), `img/juegos/${k}-${p}.webp`));
+    $('j-78-t').textContent = w.camino; $('j-78').alt = `${w.camino}, a game from the book`;
     foto($('mitad-portada'), `img/portadas/${k}.webp`); $('mitad-libro').textContent = w.libro;
     mundos();
     $('t-cuidar').textContent = w.cuidar.titulo + '.';
@@ -247,7 +225,7 @@
     $('p-lista').innerHTML = [...w.puedes.bloques.slice(0, 3).map(([t]) => t), 'Recycle.'].map(t => `<li><h3>${t}</h3></li>`).join('');
     foto($('fin-portada'), `img/portadas/${k}.webp`); $('fin-portada').alt = `Cover of ${w.libro}`;
     $('t-final').textContent = w.libro;
-    $('fin-sub').textContent = `Twelve animals ${w.de} to color and play with.`;
+    $('fin-sub').textContent = `Twelve animals ${w.de} to color in and get to know.`;
     $('fin-acciones').innerHTML = comprar() + (PAG[k] ? ` <a class="enlace" href="${PAG[k]}">See the book</a>` : '');   
     document.querySelector('.compra').style.display = w.amazon ? '' : 'none';
     document.querySelectorAll('a[data-comprar]').forEach(b => {

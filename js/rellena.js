@@ -12,7 +12,7 @@
   const frase = t => may(t.toLowerCase()).replace(new RegExp(`(?<=^|\\s)(${PROPIOS.map(p => p.toLowerCase()).join('|')})(?=$|[\\s.,])`, 'g'),
     m => PROPIOS.find(p => p.toLowerCase() === m));
   const frases = t => t.match(/[^.!?]+[.!?]+/g) || [t];
-  pon(q('#ponte-a-prueba .sub'), 'Toca cada carta para ver la respuesta.');
+  pon(q('#ponte-a-prueba .sub'), 'Toca cada tarjeta para ver la respuesta.');
   const txt = [...document.querySelectorAll('#juegos .juego__txt')];
   pon(txt.find(p => p.textContent.includes('escondidos')), `Los doce de ${S.libro}, escondidos. Arrastra el dedo de la primera letra a la última.`);
   pon(txt.find(p => p.textContent.includes('pista')), `Los doce de ${S.libro}, con una pista para cada uno.`);

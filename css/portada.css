@@ -38,6 +38,8 @@ html { scroll-behavior: smooth; }
 .pagina img { width: 100%; aspect-ratio: 800 / 1137; object-fit: cover; background: #fff; box-shadow: 0 1px 0 var(--papel-2), 0 18px 34px -18px rgba(42, 36, 28, .45); }
 .pagina p { font-size: 15px; max-width: 26em; }
 .pagina h3 { margin-bottom: 2px; }
+.ficha-datos .cabeza .sub { max-width: 26em; }
+#juegos .acciones { margin-top: 28px; }
 .ficha-datos { display: grid; gap: 28px; }
 .quien-es { display: grid; gap: 6px; }
 .quien-es .nombre { font: 500 clamp(26px, 5vw, 36px)/1.1 var(--sans); }

@@ -9,19 +9,23 @@
   const ID = k => (k === 'sabana' ? 'sabana-002' : k);
   const EL = { sabana: 'el elefante', amazonas: 'el jaguar', norte: 'el oso pardo', oriente: 'el tigre de Bengala',
     bosques: 'el lobo ibérico', australia: 'el canguro rojo', pinguino: 'el pingüino emperador', artico: 'el oso polar' };
-  const RANGOS = { atq: ['Ataque', 25, 50], df: ['Defensa', 0, 15], vel: ['Velocidad', 1, 10], vida: ['Vida', 75, 150] };
+  const COMPARA = { sabana: 'Quién es más alto, quién corre más y quién vive más años.', amazonas: 'Quién es más largo, quién pesa más y quién vive más años.',
+    norte: 'Quién es más alto, quién corre más y quién pesa más.', oriente: 'Quién es más alto, quién es más largo y quién pesa más.',
+    bosques: 'Quién es más alto, quién pesa más y quién vive más años.', australia: 'Quién es más alto, quién corre más y quién vive más años.',
+    pinguino: 'Quién es más alto, quién bucea más hondo y quién pesa más.', artico: 'Quién es más largo, quién corre o nada más rápido y quién vive más años.' };
+  const CAMINO = { sabana: 'El camino de la cebra', amazonas: 'El camino del capibara', norte: 'El camino del bisonte',
+    oriente: 'El camino del elefante', bosques: 'El camino del lobo', australia: 'El camino del koala',
+    pinguino: 'El camino del pingüino adelia', artico: 'El camino de la beluga' };
   const UICN = ['Preocupación menor', 'Casi amenazada', 'Vulnerable', 'En peligro', 'En peligro crítico', 'Extinta en estado silvestre', 'Extinta'];
   const ESTADO = { 'Preocupación menor': 'no corre peligro, por ahora', 'Casi amenazada': 'está casi amenazado', 'Vulnerable': 'es vulnerable',
     'En peligro': 'está en peligro', 'En peligro crítico': 'está en peligro crítico', 'No evaluada': 'todavía no está evaluado' };
-  const TODAS = Object.values(S).flatMap(b => b.fichas);
   const may = s => s[0].toUpperCase() + s.slice(1);
   const de = el => el.replace(/^el /, 'del ').replace(/^la /, 'de la ');
-  const a_ = el => el.replace(/^el /, 'al ').replace(/^la /, 'a la ');
   function mundo(k) {
     const l = L[k], b = S[k], cod = k === 'sabana' ? '002' : l.desde;
     return { k, id: ID(k), el: EL[k], libro: l.libro, region: l.region, desde: l.desde, hasta: l.hasta,
       de: l.lema.replace(/^Doce animales /, '').replace(/\.$/, ''), amazon: AMAZON[k] || '',
-      animal: b.fichas.find(f => f.cod === cod), rival: { el: b.rival.el, retrato: b.rival.retrato, ...TODAS.find(f => f.nombre === b.rival.nombre) },
+      animal: b.fichas.find(f => f.cod === cod), compara: COMPARA[k], camino: CAMINO[k],
       cuidar: b.cuidar, puedes: b.puedes };
   }
   let w;
@@ -42,8 +46,8 @@
   const inicial = () => [`Píntame con ${RATON ? 'el ratón' : 'el dedo'}.`,
     `${may(w.el)}, de ${w.libro}.`,   
     `${comprar(' btn--tinta')} <button class="enlace" type="button" data-accion="ver">Ver cómo queda</button>`];
-  const final = () => ['Primero lo pintas. Después, juegas con él.',
-    `Doce animales ${w.de}, para pintar y jugar.`,
+  const final = () => ['Primero lo pintas. Después, lees su historia.',
+    `Doce animales ${w.de}, para pintar y conocer.`,
     `${comprar()} <button class="enlace" type="button" data-accion="otro">Pinta otro mundo</button>`];
   texto.addEventListener('click', e => {
     const b = e.target.closest('[data-accion]'); if (!b) return;
@@ -171,17 +175,6 @@
     }
     if (e.target.closest('[data-cerrar]') || e.target === tienda) tienda.close();
   });
-  function cifras(a, abajo) {
-    $('cifras').innerHTML = Object.entries(RANGOS).map(([k, [nombre]]) =>
-      `<div class="cifra"><p class="valor" data-v="${a[k]}">${abajo ? 0 : a[k]}</p><p class="etq">${nombre}</p></div>`).join('');
-  }
-  const cuenta = (el, desde, hasta, ms) => {
-    if (QUIETO) { el.textContent = hasta; return; }
-    const t0 = performance.now();
-    const paso = t => { const p = Math.min(1, (t - t0) / ms);
-      el.textContent = Math.round(desde + (hasta - desde) * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(paso); };
-    requestAnimationFrame(paso);
-  };
   let vigias = [];
   const al_llegar = (caja, hacer) => {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); hacer(); } },
@@ -189,21 +182,11 @@
     io.observe(caja); vigias.push(io);
   };
   const debajo = el => el.getBoundingClientRect().top > innerHeight * .8;
-  function vida(a) {
+  function vida() {
     vigias.forEach(io => io.disconnect()); vigias = [];
-    const carta = $('carta-viva'), frente = $('frente'), r = w.rival, golpe = Math.max(10, a.atq) - r.df;
-    const espera = !QUIETO && debajo(carta);
-    cifras(a, espera);
+    const carta = $('carta-viva'), espera = !QUIETO && debajo(carta);
     carta.classList.toggle('espera', espera); carta.classList.remove('viva');
-    al_llegar(carta, () => {
-      carta.classList.remove('espera'); carta.classList.add('viva');
-      document.querySelectorAll('#cifras .valor').forEach(v => cuenta(v, Number(v.textContent), Number(v.dataset.v), 900));
-    });
-    frente.classList.remove('viva'); $('d-b-vida').textContent = r.vida; $('d-golpe').textContent = `−${golpe}`;
-    al_llegar(frente, () => {
-      frente.classList.add('viva');
-      setTimeout(() => cuenta($('d-b-vida'), r.vida, r.vida - golpe, 700), QUIETO ? 0 : 950);
-    });
+    al_llegar(carta, () => { carta.classList.remove('espera'); carta.classList.add('viva'); });
   }
   function mundos() {
     $('lista-mundos').innerHTML = ORDEN.map(k => {
@@ -224,19 +207,14 @@
     try { sessionStorage.setItem('selvativo-libro', k); } catch (e) {}
     $('estas-libro').textContent = w.libro;
     nuevaLamina(fundido);
-    foto($('p-ficha'), `img/fichas/${w.id}.webp`); $('p-ficha').alt = `La ficha ${de(w.el)}`;
-    foto($('p-retrato'), `img/animales/${w.id}.webp`); $('p-retrato').alt = `El retrato ${de(w.el)}`;
+    foto($('p-historia'), `img/historias/${w.id}.webp`); $('p-historia').alt = `La historia ${de(w.el)}`;
+    foto($('p-retrato'), `img/animales/${w.id}.webp`); $('p-retrato').alt = `La foto ${de(w.el)}`;
     foto($('p-lamina'), `img/anuncio/pinta/${w.id}.webp`); $('p-lamina').alt = `La lámina ${de(w.el)}, para pintar`;
-    $('f-nombre').textContent = a.nombre; $('f-cod').textContent = `N.º ${a.cod}`;
-    $('f-rareza').textContent = a.rareza.toLowerCase();
-    $('f-estrellas').textContent = '★'.repeat(a.estrellas) + '☆'.repeat(5 - a.estrellas);
-    foto($('c-ficha'), `img/fichas/${w.id}.webp`); $('c-ficha').alt = `La ficha ${de(w.el)}, del libro`;
-    foto($('d-a-img'), `img/animales/${w.id}.webp`); $('d-a-img').alt = `${may(w.el)}, con su cría`;
-    foto($('d-b-img'), w.rival.retrato); $('d-b-img').alt = `${may(w.rival.el)}, con su cría`;
-    $('d-a-nombre').textContent = a.nombre; $('d-a-vida').textContent = a.vida; $('d-b-nombre').textContent = w.rival.nombre;
-    vida(a);
-    $('e-quien').textContent = `Un golpe ${de(w.el)} ${a_(w.rival.el)}:`;
-    $('e-cuenta').textContent = `${a.atq} − ${w.rival.df} = ${Math.max(10, a.atq) - w.rival.df}`;
+    $('datos-sub').textContent = w.compara;
+    foto($('c-datos'), `img/datos/${k}.webp`); $('c-datos').alt = `Una página de datos de ${w.libro}`;
+    vida();
+    [74, 75, 78].forEach(p => foto($(`j-${p}`), `img/juegos/${k}-${p}.webp`));
+    $('j-78-t').textContent = w.camino; $('j-78').alt = `${w.camino}, un juego del libro`;
     foto($('mitad-portada'), `img/portadas/${k}.webp`); $('mitad-libro').textContent = w.libro;
     mundos();
     $('t-cuidar').textContent = may(w.cuidar.titulo.toLowerCase()) + '.';
@@ -246,7 +224,7 @@
     $('p-lista').innerHTML = [...w.puedes.bloques.slice(0, 3).map(([t]) => t), 'Recicla.'].map(t => `<li><h3>${t}</h3></li>`).join('');
     foto($('fin-portada'), `img/portadas/${k}.webp`); $('fin-portada').alt = `Portada de ${w.libro}`;
     $('t-final').textContent = w.libro;
-    $('fin-sub').textContent = `Doce animales ${w.de}, para pintar y jugar.`;
+    $('fin-sub').textContent = `Doce animales ${w.de}, para pintar y conocer.`;
     $('fin-acciones').innerHTML = comprar() + (PAG[k] ? ` <a class="enlace" href="${PAG[k]}">Ver el libro</a>` : '');   
     document.querySelectorAll('a[data-comprar]').forEach(b => {
       b.href = w.amazon || '#tienda';

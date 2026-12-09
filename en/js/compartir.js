@@ -1,7 +1,7 @@
 /* Hecho por herramientas/traducir.py desde herramientas/idiomas/en.py. */
 (() => {
   const DOMINIO = 'https://selvativo.com/';
-  const TEXTO = libro => `${libro}: an animal coloring and activity book for ages 6 and up.`;
+  const TEXTO = libro => `${libro}: an animal coloring and learning book for ages 6 to 9.`;   
   window.enlaceCompartir = (libro, pagina) => {
     const url = DOMINIO + pagina;
     return `<a class="compartir" data-compartir data-libro="${libro}" data-url="${url}" aria-live="polite" target="_blank" rel="noopener"

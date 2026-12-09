@@ -1,7 +1,7 @@
  
 (() => {
   const DOMINIO = 'https://selvativo.com/';
-  const TEXTO = libro => `${libro}: libro de animales para colorear y jugar, a partir de 6 años.`;
+  const TEXTO = libro => `${libro}: libro de animales para colorear y aprender, de 6 a 9 años.`;   
   window.enlaceCompartir = (libro, pagina) => {
     const url = DOMINIO + pagina;
     return `<a class="compartir" data-compartir data-libro="${libro}" data-url="${url}" aria-live="polite" target="_blank" rel="noopener"

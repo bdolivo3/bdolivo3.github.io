@@ -30,7 +30,6 @@
   const proximos = D.proximos.map(l => {
     const art = el('article', 'viene');
     art.innerHTML =
-      `<img class="viene__portada" src="img/proximamente/${l.clave}.webp" width="800" height="1130" alt="Cover of ${l.libro}" loading="lazy">` +
       `<p class="libro-ficha__serie">${serie(l.serie)}</p>` +
       `<h3 class="viene__titulo">${l.libro}</h3>`;
     vienen.appendChild(art);

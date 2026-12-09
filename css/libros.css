@@ -49,7 +49,7 @@
 .vienen { display: grid; gap: clamp(28px, 4vw, 44px); margin-top: clamp(40px, 8vw, 96px); }
 .vienen__lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 32px) clamp(12px, 2vw, 24px); }
 @media (max-width: 860px) { .vienen__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.viene { min-width: 0; }
+.viene { min-width: 0; padding-top: 14px; border-top: 1px solid rgba(42, 36, 28, .22); }   
 .viene__portada { width: 100%; aspect-ratio: 800 / 1131; object-fit: cover; margin-bottom: 14px; box-shadow: 0 14px 30px -14px rgba(42, 36, 28, .5); }
 .viene__titulo { margin: 0 0 6px; font: 500 clamp(18px, 1.8vw, 22px)/1.25 var(--sans); }
 .viene__txt { margin: 0; font-size: 15px; line-height: 1.45; }
