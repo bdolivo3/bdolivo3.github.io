@@ -2,30 +2,25 @@
 (() => {
   const L = Object.fromEntries(window.LIBROS.libros.map(l => [l.clave, l]));
   const S = window.SABANAS, AMAZON = window.AMAZON || {}, PAG = window.PAGINAS_LIBRO || {};   
-  const ORDEN = Object.keys(L).filter(k => S[k]);
+  const ORDEN = Object.keys(L).filter(k => S[k]).sort((a, b) => !!AMAZON[b] - !!AMAZON[a]);   
   const $ = id => document.getElementById(id);
   const RATON = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ID = k => (k === 'sabana' ? 'sabana-002' : k);
   const EL = { sabana: 'el elefante', amazonas: 'el jaguar', norte: 'el oso pardo', oriente: 'el tigre de Bengala',
     bosques: 'el lobo ibérico', australia: 'el canguro rojo', pinguino: 'el pingüino emperador', artico: 'el oso polar' };
-  const COMPARA = { sabana: 'Quién es más alto, quién corre más y quién vive más años.', amazonas: 'Quién es más largo, quién pesa más y quién vive más años.',
-    norte: 'Quién es más alto, quién corre más y quién pesa más.', oriente: 'Quién es más alto, quién es más largo y quién pesa más.',
-    bosques: 'Quién es más alto, quién pesa más y quién vive más años.', australia: 'Quién es más alto, quién corre más y quién vive más años.',
-    pinguino: 'Quién es más alto, quién bucea más hondo y quién pesa más.', artico: 'Quién es más largo, quién corre o nada más rápido y quién vive más años.' };
-  const CAMINO = { sabana: 'El camino de la cebra', amazonas: 'El camino del capibara', norte: 'El camino del bisonte',
-    oriente: 'El camino del elefante', bosques: 'El camino del lobo', australia: 'El camino del koala',
-    pinguino: 'El camino del pingüino adelia', artico: 'El camino de la beluga' };
+  const CON86 = window.CON86 || [];
   const UICN = ['Preocupación menor', 'Casi amenazada', 'Vulnerable', 'En peligro', 'En peligro crítico', 'Extinta en estado silvestre', 'Extinta'];
   const ESTADO = { 'Preocupación menor': 'no corre peligro, por ahora', 'Casi amenazada': 'está casi amenazado', 'Vulnerable': 'es vulnerable',
     'En peligro': 'está en peligro', 'En peligro crítico': 'está en peligro crítico', 'No evaluada': 'todavía no está evaluado' };
+  const ESPECIE = { oriente: 'El tigre (Panthera tigris)' };
   const may = s => s[0].toUpperCase() + s.slice(1);
   const de = el => el.replace(/^el /, 'del ').replace(/^la /, 'de la ');
   function mundo(k) {
     const l = L[k], b = S[k], cod = k === 'sabana' ? '002' : l.desde;
     return { k, id: ID(k), el: EL[k], libro: l.libro, region: l.region, desde: l.desde, hasta: l.hasta,
       de: l.lema.replace(/^Doce animales /, '').replace(/\.$/, ''), amazon: AMAZON[k] || '',
-      animal: b.fichas.find(f => f.cod === cod), compara: COMPARA[k], camino: CAMINO[k],
+      animal: b.fichas.find(f => f.cod === cod),
       cuidar: b.cuidar, puedes: b.puedes };
   }
   let w;
@@ -42,7 +37,8 @@
     if (!fundido || QUIETO) return pon();
     texto.classList.add('cambia'); setTimeout(pon, 260);
   }
-  const comprar = clase => `<a class="btn${clase || ''}" data-comprar href="${w.amazon || '#tienda'}"${w.amazon ? ' target="_blank" rel="noopener"' : ''}>Comprar en Amazon</a>`;
+  const comprar = clase => (w.amazon ? `<a class="btn${clase || ''}" data-comprar href="${w.amazon}" target="_blank" rel="noopener">Comprar en Amazon</a>`
+    : '<span class="libro-pronto">En breve disponible de nuevo</span>');
   const inicial = () => [`Píntame con ${RATON ? 'el ratón' : 'el dedo'}.`,
     `${may(w.el)}, de ${w.libro}.`,   
     `${comprar(' btn--tinta')} <button class="enlace" type="button" data-accion="ver">Ver cómo queda</button>`];
@@ -55,7 +51,7 @@
     else poner(ORDEN[(ORDEN.indexOf(w.k) + 1) % ORDEN.length], true);
   });
   function medir() {
-    const r = lamina.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const r = lienzo.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     lienzo.width = Math.round(r.width * dpr); lienzo.height = Math.round(r.height * dpr); sucio = true;
   }
   function pintar() {
@@ -78,7 +74,7 @@
     m.globalAlpha = 1; sucio = true;
   }
   function recorrer(e) {
-    const r = lamina.getBoundingClientRect();
+    const r = lienzo.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width * MW, y = (e.clientY - r.top) / r.height * MH;
     const [px, py] = ultimo || [x, y], pasos = Math.max(1, Math.hypot(x - px, y - py) / 5);
     for (let i = 0; i <= pasos; i++) rayas(px + (x - px) * i / pasos, py + (y - py) * i / pasos, 3, R);
@@ -109,7 +105,7 @@
       if (p < 1) requestAnimationFrame(barrido); else fin();
     })(t0);
   }
-  const juego = ruta => { const i = ruta.lastIndexOf('/') + 1, t = ruta.includes('/pinta/') ? [800, 1200] : [480, 800];
+  const juego = ruta => { const i = ruta.lastIndexOf('/') + 1; if (ruta.includes('/laminas/')) return `${ruta} 800w`; const t = ruta.includes('/pinta/') ? [800, 1200] : [480, 800];
     return t.map((a, j) => `${ruta.slice(0, i)}${j < t.length - 1 ? `w${a}/` : ''}${ruta.slice(i)} ${a}w`).join(', '); };
   const pon = (img, ruta) => { img.srcset = juego(ruta); img.src = ruta; };
   function foto(img, ruta) {
@@ -163,18 +159,6 @@
       })(t0);
     }, 700);
   }
-  const tienda = $('tienda');
-  $('tienda-lista').innerHTML = ORDEN.filter(k => AMAZON[k]).map(k => `<li><a href="${AMAZON[k]}" target="_blank" rel="noopener">
-    <img src="img/portadas/${k}.webp" alt="" width="800" height="1130" loading="lazy"><span>${L[k].libro}</span></a></li>`).join('');
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-comprar]');
-    if (a && !w.amazon) {
-      e.preventDefault();
-      $('t-tienda').innerHTML = `<i>${w.libro}</i> llega muy pronto. Ya en Amazon:`;
-      if (tienda.showModal) tienda.showModal(); else location.href = 'libros.html';
-    }
-    if (e.target.closest('[data-cerrar]') || e.target === tienda) tienda.close();
-  });
   let vigias = [];
   const al_llegar = (caja, hacer) => {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); hacer(); } },
@@ -193,7 +177,7 @@
       const l = L[k];
       return `<li><button type="button" data-mundo="${k}" style="--c: var(--m-${k})" aria-current="${k === w.k}">
         <span class="libro3d"><span class="libro3d__libro"><img src="img/portadas/${k}.webp" srcset="${juego(`img/portadas/${k}.webp`)}" sizes="(max-width: 767px) 40vw, 262px" alt="" width="800" height="1130" loading="lazy"><span class="libro3d__canto" aria-hidden="true"></span></span></span>
-        <span class="t">${l.libro}</span><span class="r">${l.region}</span>${AMAZON[k] ? '' : '<span class="p">Próximamente en Amazon</span>'}</button></li>`;
+        <span class="t">${l.libro}</span><span class="r">${l.region}</span>${AMAZON[k] ? '' : '<span class="p">En breve disponible de nuevo</span>'}</button></li>`;
     }).join('');
   }
   $('lista-mundos').addEventListener('click', e => {
@@ -207,29 +191,37 @@
     try { sessionStorage.setItem('selvativo-libro', k); } catch (e) {}
     $('estas-libro').textContent = w.libro;
     nuevaLamina(fundido);
-    foto($('p-historia'), `img/historias/${w.id}.webp`); $('p-historia').alt = `La historia ${de(w.el)}`;
-    foto($('p-retrato'), `img/animales/${w.id}.webp`); $('p-retrato').alt = `La foto ${de(w.el)}`;
-    foto($('p-lamina'), `img/anuncio/pinta/${w.id}.webp`); $('p-lamina').alt = `La lámina ${de(w.el)}, para pintar`;
-    $('datos-sub').textContent = w.compara;
-    foto($('c-datos'), `img/datos/${k}.webp`); $('c-datos').alt = `Una página de datos de ${w.libro}`;
-    vida();
-    [74, 75, 78].forEach(p => foto($(`j-${p}`), `img/juegos/${k}-${p}.webp`));
-    $('j-78-t').textContent = w.camino; $('j-78').alt = `${w.camino}, un juego del libro`;
+    const nuevo = CON86.includes(k);
+    document.querySelectorAll('[data-nuevo]').forEach(s => { s.hidden = !nuevo; });
+    $('que-paginas').hidden = !nuevo;
+    if (nuevo) {
+      foto($('p-historia'), `img/historias/${w.id}.webp`); $('p-historia').alt = `La historia ${de(w.el)}`;
+      foto($('p-retrato'), `img/animales/${w.id}.webp`); $('p-retrato').alt = `La foto ${de(w.el)}`;
+      foto($('p-lamina'), `img/laminas/${k}.webp`); $('p-lamina').alt = `La lámina ${de(w.el)}, para pintar`;
+      foto($('c-reto'), `img/formato86/${k}-67.webp`); $('c-reto').alt = `El reto ${de(w.el)}, del libro`;
+      [80, 83, 84].forEach(p => foto($(`j-${p}`), `img/formato86/${k}-${p}.webp`));
+      vida();
+    }
     foto($('mitad-portada'), `img/portadas/${k}.webp`); $('mitad-libro').textContent = w.libro;
     mundos();
-    $('t-cuidar').textContent = may(w.cuidar.titulo.toLowerCase()) + '.';
+    $('t-cuidar').textContent = may(w.cuidar.titulo.toLowerCase()).replace(/\b(asia|australia|antártida|ártico)\b/, may) + '.';
     const i = UICN.indexOf(a.conservacion);
-    $('c-dice').textContent = `${may(w.el)} ${ESTADO[a.conservacion] || 'está ' + a.conservacion.toLowerCase()}.`;
+    $('c-dice').textContent = k === 'bosques' ? 'El lobo (Canis lupus) está en «Preocupación menor».' : `${ESPECIE[k] || may(w.el)} ${ESTADO[a.conservacion] || 'está ' + a.conservacion.toLowerCase()}.`;
     [...$('c-escala').children].forEach((li, j) => li.classList.toggle('es', j === i));
     $('p-lista').innerHTML = [...w.puedes.bloques.slice(0, 3).map(([t]) => t), 'Recicla.'].map(t => `<li><h3>${t}</h3></li>`).join('');
     foto($('fin-portada'), `img/portadas/${k}.webp`); $('fin-portada').alt = `Portada de ${w.libro}`;
     $('t-final').textContent = w.libro;
     $('fin-sub').textContent = `Doce animales ${w.de}, para pintar y conocer.`;
     $('fin-acciones').innerHTML = comprar() + (PAG[k] ? ` <a class="enlace" href="${PAG[k]}">Ver el libro</a>` : '');   
-    document.querySelectorAll('a[data-comprar]').forEach(b => {
-      b.href = w.amazon || '#tienda';
-      if (w.amazon) { b.target = '_blank'; b.rel = 'noopener'; } else b.removeAttribute('target');
-    });
+    document.querySelector('.compra').style.display = w.amazon ? '' : 'none';
+    document.querySelectorAll('a[data-comprar]').forEach(b => { b.style.display = w.amazon ? '' : 'none'; b.href = w.amazon || '#'; });
+  }
+  const venta = ORDEN.filter(k => AMAZON[k]), lista = $('venta-lista');
+  if (lista) {
+    lista.innerHTML = venta.map(k => `<li><a href="${PAG[k]}"><img src="img/portadas/${k}.webp" srcset="img/portadas/w480/${k}.webp 480w, img/portadas/${k}.webp 800w" sizes="(max-width: 767px) 42vw, 240px" alt="Portada de ${L[k].libro}" width="800" height="1130" loading="lazy"></a>
+      <h3><a href="${PAG[k]}">${L[k].libro}</a></h3>
+      <a class="btn btn--tinta" href="${AMAZON[k]}" target="_blank" rel="noopener" aria-label="Comprar ${L[k].libro} en Amazon">Comprar en Amazon</a></li>`).join('');
+    lista.closest('section').hidden = !venta.length;
   }
   addEventListener('resize', medir);
   medir(); poner(ORDEN.includes(window.ELEGIDO) ? window.ELEGIDO : ORDEN[0], false); requestAnimationFrame(pintar);

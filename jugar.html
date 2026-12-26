@@ -66,8 +66,8 @@
     <section class="seccion" id="juegos" aria-labelledby="t-juegos">
       <div class="seccion__cabeza">
         <p class="antetitulo">Y para jugar</p>
-        <h2 class="titular" id="t-juegos">Los juegos de los libros.</h2>
-        <p class="sub">En el libro se juegan con lápiz. Aquí, con el dedo.</p>
+        <h2 class="titular" id="t-juegos">Tres juegos de animales.</h2>
+        <p class="sub">Para jugar aquí, con el dedo.</p>
       </div>
       <div class="juegos">
         <article class="juego">
@@ -94,13 +94,12 @@
           <p class="juego__aviso" id="crucigrama-aviso" aria-live="polite"></p>
         </article>
       </div>
-      <p class="seccion__pie">Y en cada libro, además: sus récords, el cuaderno de exploración y más juegos, como «¿De quién hablo?».</p>
     </section>
 
     <aside class="compra-jugar compra-jugar--pie" data-compra aria-label="El libro">
       <img class="compra-jugar__portada" src="img/portadas/sabana.webp" alt="" width="800" height="1130" loading="lazy">
       <div class="compra-jugar__txt">
-        <p class="compra-jugar__antes">Más juegos como estos, a lápiz, en el libro.</p>
+        <p class="compra-jugar__antes">Más juegos, a lápiz, en el libro.</p>
         <p class="compra-jugar__titulo">Guardianes de la Sabana</p>
         <div class="compra-jugar__accion"></div>
       </div>
@@ -130,7 +129,7 @@
         c.querySelector('.compra-jugar__titulo').innerHTML = P ? `<a href="${P}">${S.libro}</a>` : S.libro;
         c.querySelector('.compra-jugar__accion').innerHTML = A
           ? `<a class="boton boton--tinta" href="${A}" target="_blank" rel="noopener">Comprar en Amazon</a>`
-          : '<p class="compra-jugar__pronto">Próximamente en Amazon</p>';
+          : '<p class="compra-jugar__pronto">En breve disponible de nuevo</p>';
       }
     })();
   </script>

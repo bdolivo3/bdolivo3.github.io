@@ -11,25 +11,23 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Selvativo">
   <meta property="og:title" content="Selvativo · Libros de animales para colorear y aprender">
-  <meta property="og:description" content="Libros para colorear de animales del mundo, de 6 a 9 años: doce animales por libro, con su historia, su foto y su lámina, páginas de datos y pasatiempos.">
+  <meta property="og:description" content="Libros para colorear de animales del mundo, de 6 a 9 años: doce animales por libro, con su historia, su foto y su lámina, y juegos para hacer a lápiz.">
   <meta property="og:url" content="https://selvativo.com/">
   <meta property="og:image" content="https://selvativo.com/img/compartir.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="Libros para colorear de animales del mundo, de 6 a 9 años: doce animales por libro, con su historia, su foto y su lámina, páginas de datos y pasatiempos.">
+  <meta name="description" content="Libros para colorear de animales del mundo, de 6 a 9 años: doce animales por libro, con su historia, su foto y su lámina, y juegos para hacer a lápiz.">
   <link rel="icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script>window.AMAZON = {
-  sabana: '/comprar/guardianes-de-la-sabana.html',
   amazonas: '/comprar/amazonas-salvaje.html',
   bosques: '/comprar/bosques-encantados.html',
-  pinguino: '/comprar/reino-pinguino.html',   
-  artico: '/comprar/reyes-del-artico.html',   
   oriente: '/comprar/tesoros-de-oriente.html',   
-  australia: '/comprar/bestias-de-australia.html',   
-  norte: '/comprar/gigantes-del-norte.html',   
-};</script>  <script>(() => {
+  pinguino: '/comprar/reino-pinguino.html',
+  australia: '/comprar/bestias-de-australia.html',
+};
+window.CON86 = Object.keys(window.AMAZON);</script>  <script>(() => {
   const LIBROS = ['sabana', 'amazonas', 'norte', 'oriente', 'bosques', 'australia', 'pinguino', 'artico'];
   const pedido = new URLSearchParams(location.search).get('libro');
   let guardado = null;   
@@ -56,8 +54,8 @@
       <a href="libros.html">Libros</a>
       <a href="jugar.html">Jugar</a>
     </nav>
-    <a class="estas" href="#mundos" aria-label="El mundo en el que estás; ver los ocho"><span id="estas-libro">Guardianes de la Sabana</span></a>
-    <a class="comprar-pildora" data-comprar="corto" href="/comprar/guardianes-de-la-sabana.html" target="_blank" rel="noopener">Comprar en Amazon</a>
+    <a class="estas" href="#mundos" aria-label="El mundo en el que estás; ver los ocho"><span id="estas-libro">Amazonas Salvaje</span></a>
+    <a class="comprar-pildora" data-comprar="corto" href="/comprar/amazonas-salvaje.html" target="_blank" rel="noopener">Comprar en Amazon</a>
   </header>
 
   <main>
@@ -70,54 +68,60 @@
       </div>
       <div class="portada__texto" id="texto" aria-live="polite">
         <h1 id="titulo">Píntame con el dedo.</h1>
-        <p class="que-es">Libro de animales para colorear y aprender, de 6 a 9 años. 88 páginas.</p>
-        <p class="quien" id="quien">El elefante, de Guardianes de la Sabana.</p>
-        <p class="acciones" id="acciones"><a class="btn btn--tinta" data-comprar href="/comprar/guardianes-de-la-sabana.html" target="_blank" rel="noopener">Comprar en Amazon</a>
+        <p class="que-es">Libro de animales para colorear y aprender, de 6 a 9 años.<span id="que-paginas"> 86 páginas.</span></p>
+        <p class="quien" id="quien">El jaguar, de Amazonas Salvaje.</p>
+        <p class="acciones" id="acciones"><a class="btn btn--tinta" data-comprar href="/comprar/amazonas-salvaje.html" target="_blank" rel="noopener">Comprar en Amazon</a>
           <button class="enlace" type="button" data-accion="ver">Ver cómo queda</button></p>
       </div>
     </section>
 
-    <section class="banda" aria-labelledby="t-paginas">
+    <section class="banda venta" aria-labelledby="t-venta">
+      <div class="caja">
+        <h2 id="t-venta">Ya en Amazon.</h2>
+        <ul class="venta__lista" id="venta-lista"></ul>      </div>
+    </section>
+
+    <section class="banda" data-nuevo aria-labelledby="t-paginas">
       <div class="caja">
         <div class="cabeza">
           <h2 id="t-paginas">Cada animal, tres páginas.</h2>
         </div>
         <div class="paginas" tabindex="0" aria-label="Las tres páginas del animal">
-          <figure class="pagina"><img id="p-historia" alt="La historia del elefante" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
+          <figure class="pagina"><img id="p-historia" alt="La historia del jaguar" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
             <figcaption><h3>Su historia</h3></figcaption></figure>
-          <figure class="pagina"><img id="p-retrato" alt="La foto del elefante" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
+          <figure class="pagina"><img id="p-retrato" alt="La foto del jaguar" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
             <figcaption><h3>Su foto</h3></figcaption></figure>
-          <figure class="pagina"><img id="p-lamina" alt="La lámina del elefante, para pintar" width="1200" height="1706" sizes="(max-width: 767px) 240px, 1200px" loading="lazy">
+          <figure class="pagina"><img id="p-lamina" alt="La lámina del jaguar, para pintar" width="1200" height="1706" sizes="(max-width: 767px) 240px, 1200px" loading="lazy">
             <figcaption><h3>Su lámina</h3></figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="banda mundo" aria-labelledby="t-datos">
+    <section class="banda mundo" data-nuevo aria-labelledby="t-reto">
       <div class="caja ficha-datos">
         <div class="cabeza">
-          <h2 id="t-datos">Y al final, los doce comparados.</h2>
-          <p class="sub" id="datos-sub">Quién es más alto, quién corre más y quién vive más años.</p>
+          <h2 id="t-reto">Y después, pruébalo tú.</h2>
+          <p class="sub">Doce retos, uno por animal: medir, contar, observar y buscar. La respuesta está al pie de la página, del revés.</p>
         </div>
-        <figure class="carta-viva" id="carta-viva"><img id="c-datos" alt="Una página de datos de Guardianes de la Sabana" width="798" height="1135" sizes="400px" loading="lazy"></figure>
+        <figure class="carta-viva" id="carta-viva"><img id="c-reto" alt="El reto del jaguar, del libro" width="798" height="1135" sizes="400px" loading="lazy"></figure>
       </div>
     </section>
 
-    <section class="banda" id="juegos" aria-labelledby="t-juegos">
+    <section class="banda" id="juegos" data-nuevo aria-labelledby="t-juegos">
       <div class="caja">
         <div class="cabeza">
           <h2 id="t-juegos">Y para jugar, a lápiz.</h2>
-          <p class="sub">Laberintos, sopas de letras, crucigramas y más juegos, con las soluciones al final.</p>
+          <p class="sub">Crucigrama, laberinto y 27 preguntas sobre las historias, con las soluciones al final.</p>
         </div>
         <div class="paginas" tabindex="0" aria-label="Tres páginas de juegos del libro">
-          <figure class="pagina"><img id="j-74" alt="Los laberintos del libro" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
-            <figcaption><h3>Laberintos</h3></figcaption></figure>
-          <figure class="pagina"><img id="j-75" alt="Las sopas de letras del libro" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
-            <figcaption><h3>Sopas de letras</h3></figcaption></figure>
-          <figure class="pagina"><img id="j-78" alt="El camino de la cebra, un juego del libro" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
-            <figcaption><h3 id="j-78-t">El camino de la cebra</h3></figcaption></figure>
+          <figure class="pagina"><img id="j-83" alt="El crucigrama del libro" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
+            <figcaption><h3>Crucigrama</h3></figcaption></figure>
+          <figure class="pagina"><img id="j-84" alt="El laberinto del libro" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
+            <figcaption><h3>Laberinto</h3></figcaption></figure>
+          <figure class="pagina"><img id="j-80" alt="Las preguntas de «¿Te acuerdas?»" width="798" height="1135" sizes="(max-width: 1023px) 240px, 384px" loading="lazy">
+            <figcaption><h3>¿Te acuerdas?</h3></figcaption></figure>
         </div>
-        <p class="acciones"><a class="btn btn--tinta" href="jugar.html">Juega aquí con el dedo</a></p>
+        <p class="acciones"><a class="btn btn--tinta" href="jugar.html">Juega aquí</a></p>
       </div>
     </section>
 
@@ -125,13 +129,13 @@
       <div class="caja">
         <img class="compra__portada" id="mitad-portada" alt="" width="800" height="1130" sizes="120px" loading="lazy">
         <div class="compra__txt">
-          <p class="compra__titulo" id="mitad-libro">Guardianes de la Sabana</p>
-          <p><a class="btn" data-comprar href="/comprar/guardianes-de-la-sabana.html" target="_blank" rel="noopener">Comprar en Amazon</a></p>
+          <p class="compra__titulo" id="mitad-libro">Amazonas Salvaje</p>
+          <p><a class="btn" data-comprar href="/comprar/amazonas-salvaje.html" target="_blank" rel="noopener">Comprar en Amazon</a></p>
         </div>
       </div>
     </section>
 
-    <section class="banda" id="mundos" aria-labelledby="t-mundos" style="padding-top: 0">
+    <section class="banda" id="mundos" aria-labelledby="t-mundos">
       <div class="caja">
         <div class="cabeza">
           <h2 id="t-mundos">Ocho libros, ocho mundos.</h2>
@@ -144,9 +148,9 @@
     <section class="banda cuidar" aria-labelledby="t-cuidar">
       <div class="caja cuidar-caja">
         <div class="textos">
-          <h2 id="t-cuidar">Cuidar la sabana.</h2>
+          <h2 id="t-cuidar">Cuidar la selva.</h2>
           <div class="uicn">
-            <p class="dice" id="c-dice">El elefante está en peligro.</p>
+            <p class="dice" id="c-dice">El jaguar está casi amenazado.</p>
             <ol id="c-escala" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
             <p class="ext"><span>Preocupación menor</span><span>Extinta</span></p>
             <p class="pie">Según la Lista Roja de la UICN.</p>
@@ -162,23 +166,15 @@
     <section class="banda mundo final con-vivo" aria-labelledby="t-final">
       <div class="vivo" aria-hidden="true"></div>
       <div class="caja">
-        <span class="libro3d final__portada"><span class="libro3d__libro"><img id="fin-portada" alt="Portada de Guardianes de la Sabana" width="800" height="1130" sizes="(max-width: 767px) 70vw, 472px" loading="lazy"><span class="libro3d__canto" aria-hidden="true"></span></span></span>
+        <span class="libro3d final__portada"><span class="libro3d__libro"><img id="fin-portada" alt="Portada de Amazonas Salvaje" width="800" height="1130" sizes="(max-width: 767px) 70vw, 472px" loading="lazy"><span class="libro3d__canto" aria-hidden="true"></span></span></span>
         <div class="textos">
-          <h2 id="t-final">Guardianes de la Sabana</h2>
-          <p class="sub" id="fin-sub">Doce animales de África, para pintar y conocer.</p>
+          <h2 id="t-final">Amazonas Salvaje</h2>
+          <p class="sub" id="fin-sub">Doce animales de América del Sur, para pintar y conocer.</p>
           <p class="acciones" id="fin-acciones"></p>
         </div>
       </div>
     </section>
   </main>
-
-  <dialog class="tienda" id="tienda" aria-labelledby="t-tienda">
-    <div class="tienda__caja">
-      <p class="tienda__titulo" id="t-tienda">Ya en Amazon</p>
-      <ul class="tienda__lista" id="tienda-lista"></ul>
-      <button class="enlace" type="button" data-cerrar>Cerrar</button>
-    </div>
-  </dialog>
 
   <footer class="pie-web">
     <div class="caja">

@@ -2,30 +2,25 @@
 (() => {
   const L = Object.fromEntries(window.LIBROS.libros.map(l => [l.clave, l]));
   const S = window.SABANAS, AMAZON = window.AMAZON || {}, PAG = window.PAGINAS_LIBRO || {};   
-  const ORDEN = Object.keys(L).filter(k => S[k]);
+  const ORDEN = Object.keys(L).filter(k => S[k]).sort((a, b) => !!AMAZON[b] - !!AMAZON[a]);   
   const $ = id => document.getElementById(id);
   const RATON = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ID = k => (k === 'sabana' ? 'sabana-002' : k);
   const EL = { sabana: 'the elephant', amazonas: 'the jaguar', norte: 'the grizzly bear', oriente: 'the Bengal tiger',
     bosques: 'the Iberian wolf', australia: 'the red kangaroo', pinguino: 'the emperor penguin', artico: 'the polar bear' };
-  const COMPARA = { sabana: 'Who is tallest, who runs fastest and who lives longest.', amazonas: 'Who is longest, who weighs the most and who lives longest.',
-    norte: 'Who is tallest, who runs fastest and who weighs the most.', oriente: 'Who is tallest, who is longest and who weighs the most.',
-    bosques: 'Who is tallest, who weighs the most and who lives longest.', australia: 'Who is tallest, who runs fastest and who lives longest.',
-    pinguino: 'Who is tallest, who dives deepest and who weighs the most.', artico: 'Who is longest, who runs or swims fastest and who lives longest.' };
-  const CAMINO = { sabana: "The zebra's path", amazonas: "The capybara's path", norte: "The bison's path",
-    oriente: "The elephant's path", bosques: "The wolf's path", australia: "The koala's path",
-    pinguino: "The Adélie penguin's path", artico: "The beluga's path" };
+  const CON86 = window.CON86 || [];
   const UICN = ['Least Concern', 'Near Threatened', 'Vulnerable', 'Endangered', 'Critically Endangered', 'Extinct in the Wild', 'Extinct'];
   const ESTADO = { 'Least Concern': 'is not at risk, for now', 'Near Threatened': 'is near threatened', 'Vulnerable': 'is vulnerable',
     'Endangered': 'is endangered', 'Critically Endangered': 'is critically endangered', 'Not Evaluated': 'has not been assessed yet' };
+  const ESPECIE = { oriente: 'The tiger (Panthera tigris)', norte: 'The brown bear (Ursus arctos)' };
   const may = s => s[0].toUpperCase() + s.slice(1);
   const de = el => el.replace(/^el /, 'del ').replace(/^la /, 'de la ');
   function mundo(k) {
     const l = L[k], b = S[k], cod = k === 'sabana' ? '002' : l.desde;
     return { k, id: ID(k), el: EL[k], libro: l.libro, region: l.region, desde: l.desde, hasta: l.hasta,
       de: l.lema.replace(/^Twelve animals /, '').replace(/\.$/, ''), amazon: AMAZON[k] || '',
-      animal: b.fichas.find(f => f.cod === cod), compara: COMPARA[k], camino: CAMINO[k],
+      animal: b.fichas.find(f => f.cod === cod),
       cuidar: b.cuidar, puedes: b.puedes };
   }
   let w;
@@ -56,7 +51,7 @@
     else poner(ORDEN[(ORDEN.indexOf(w.k) + 1) % ORDEN.length], true);
   });
   function medir() {
-    const r = lamina.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const r = lienzo.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     lienzo.width = Math.round(r.width * dpr); lienzo.height = Math.round(r.height * dpr); sucio = true;
   }
   function pintar() {
@@ -79,7 +74,7 @@
     m.globalAlpha = 1; sucio = true;
   }
   function recorrer(e) {
-    const r = lamina.getBoundingClientRect();
+    const r = lienzo.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width * MW, y = (e.clientY - r.top) / r.height * MH;
     const [px, py] = ultimo || [x, y], pasos = Math.max(1, Math.hypot(x - px, y - py) / 5);
     for (let i = 0; i <= pasos; i++) rayas(px + (x - px) * i / pasos, py + (y - py) * i / pasos, 3, R);
@@ -110,7 +105,7 @@
       if (p < 1) requestAnimationFrame(barrido); else fin();
     })(t0);
   }
-  const juego = ruta => { const i = ruta.lastIndexOf('/') + 1, t = ruta.includes('/pinta/') ? [800, 1200] : [480, 800];
+  const juego = ruta => { const i = ruta.lastIndexOf('/') + 1; if (ruta.includes('/laminas/')) return `${ruta} 800w`; const t = ruta.includes('/pinta/') ? [800, 1200] : [480, 800];
     return t.map((a, j) => `${ruta.slice(0, i)}${j < t.length - 1 ? `w${a}/` : ''}${ruta.slice(i)} ${a}w`).join(', '); };
   const pon = (img, ruta) => { img.srcset = juego(ruta); img.src = ruta; };
   function foto(img, ruta) {
@@ -164,18 +159,6 @@
       })(t0);
     }, 700);
   }
-  const tienda = $('tienda');
-  $('tienda-lista').innerHTML = ORDEN.filter(k => AMAZON[k]).map(k => `<li><a href="${AMAZON[k]}" target="_blank" rel="noopener">
-    <img src="img/portadas/${k}.webp" alt="" width="800" height="1130" loading="lazy"><span>${L[k].libro}</span></a></li>`).join('');
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-comprar]');
-    if (a && !w.amazon) {
-      e.preventDefault();
-      $('t-tienda').innerHTML = `<i>${w.libro}</i> is coming very soon. Already on Amazon:`;
-      if (tienda.showModal) tienda.showModal(); else location.href = 'en/books.html';
-    }
-    if (e.target.closest('[data-cerrar]') || e.target === tienda) tienda.close();
-  });
   let vigias = [];
   const al_llegar = (caja, hacer) => {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); hacer(); } },
@@ -208,19 +191,22 @@
     try { sessionStorage.setItem('selvativo-libro', k); } catch (e) {}
     $('estas-libro').textContent = w.libro;
     nuevaLamina(fundido);
-    foto($('p-historia'), `img/historias/${w.id}.webp`); $('p-historia').alt = `${may(w.el)}'s story`;
-    foto($('p-retrato'), `img/animales/${w.id}.webp`); $('p-retrato').alt = `${may(w.el)}'s photo`;
-    foto($('p-lamina'), `img/anuncio/pinta/${w.id}.webp`); $('p-lamina').alt = `${may(w.el)}'s coloring page`;
-    $('datos-sub').textContent = w.compara;
-    foto($('c-datos'), `img/datos/${k}.webp`); $('c-datos').alt = `A fact page from ${w.libro}`;
-    vida();
-    [74, 75, 78].forEach(p => foto($(`j-${p}`), `img/juegos/${k}-${p}.webp`));
-    $('j-78-t').textContent = w.camino; $('j-78').alt = `${w.camino}, a game from the book`;
+    const nuevo = CON86.includes(k);
+    document.querySelectorAll('[data-nuevo]').forEach(s => { s.hidden = !nuevo; });
+    $('que-paginas').hidden = !nuevo;
+    if (nuevo) {
+      foto($('p-historia'), `img/historias/${w.id}.webp`); $('p-historia').alt = `${may(w.el)}'s story`;
+      foto($('p-retrato'), `img/animales/${w.id}.webp`); $('p-retrato').alt = `${may(w.el)}'s photo`;
+      foto($('p-lamina'), `img/laminas/${k}.webp`); $('p-lamina').alt = `${may(w.el)}'s coloring page`;
+      foto($('c-reto'), `img/formato86/${k}-67.webp`); $('c-reto').alt = `${may(w.el)}'s challenge, from the book`;
+      [80, 83, 84].forEach(p => foto($(`j-${p}`), `img/formato86/${k}-${p}.webp`));
+      vida();
+    }
     foto($('mitad-portada'), `img/portadas/${k}.webp`); $('mitad-libro').textContent = w.libro;
     mundos();
     $('t-cuidar').textContent = w.cuidar.titulo + '.';
     const i = UICN.indexOf(a.conservacion);
-    $('c-dice').textContent = `${may(w.el)} ${ESTADO[a.conservacion] || 'is ' + a.conservacion.toLowerCase()}.`;
+    $('c-dice').textContent = k === 'bosques' ? 'The wolf (Canis lupus) is listed as Least Concern.' : `${ESPECIE[k] || may(w.el)} ${ESTADO[a.conservacion] || 'is ' + a.conservacion.toLowerCase()}.`;
     [...$('c-escala').children].forEach((li, j) => li.classList.toggle('es', j === i));
     $('p-lista').innerHTML = [...w.puedes.bloques.slice(0, 3).map(([t]) => t), 'Recycle.'].map(t => `<li><h3>${t}</h3></li>`).join('');
     foto($('fin-portada'), `img/portadas/${k}.webp`); $('fin-portada').alt = `Cover of ${w.libro}`;
@@ -228,11 +214,14 @@
     $('fin-sub').textContent = `Twelve animals ${w.de} to color in and get to know.`;
     $('fin-acciones').innerHTML = comprar() + (PAG[k] ? ` <a class="enlace" href="${PAG[k]}">See the book</a>` : '');   
     document.querySelector('.compra').style.display = w.amazon ? '' : 'none';
-    document.querySelectorAll('a[data-comprar]').forEach(b => {
-      b.style.display = w.amazon ? '' : 'none';
-      b.href = w.amazon || '#tienda';
-      if (w.amazon) { b.target = '_blank'; b.rel = 'noopener'; } else b.removeAttribute('target');
-    });
+    document.querySelectorAll('a[data-comprar]').forEach(b => { b.style.display = w.amazon ? '' : 'none'; b.href = w.amazon || '#'; });
+  }
+  const venta = ORDEN.filter(k => AMAZON[k]), lista = $('venta-lista');
+  if (lista) {
+    lista.innerHTML = venta.map(k => `<li><a href="${PAG[k]}"><img src="img/portadas/${k}.webp" srcset="img/portadas/w480/${k}.webp 480w, img/portadas/${k}.webp 800w" sizes="(max-width: 767px) 42vw, 240px" alt="Portada de ${L[k].libro}" width="800" height="1130" loading="lazy"></a>
+      <h3><a href="${PAG[k]}">${L[k].libro}</a></h3>
+      <a class="btn btn--tinta" href="${AMAZON[k]}" target="_blank" rel="noopener" aria-label="Comprar ${L[k].libro} en Amazon">Comprar en Amazon</a></li>`).join('');
+    lista.closest('section').hidden = !venta.length;
   }
   addEventListener('resize', medir);
   medir(); poner(ORDEN.includes(window.ELEGIDO) ? window.ELEGIDO : ORDEN[0], false); requestAnimationFrame(pintar);

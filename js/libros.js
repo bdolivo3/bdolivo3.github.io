@@ -10,9 +10,10 @@
   const PAG = window.PAGINAS_LIBRO || {};   
   const comprar = clave => AMAZON[clave]
     ? `<a class="boton libro-ficha__comprar" href="${AMAZON[clave]}" target="_blank" rel="noopener">Comprar <small>en Amazon</small></a>`
-    : `<p class="libro-ficha__pronto">Próximamente en Amazon</p>`;
+    : `<p class="libro-ficha__pronto">En breve disponible de nuevo</p>`;
   const estante = $('estante');
-  const fichas = D.libros.map(l => {
+  const orden = [...D.libros].sort((a, b) => !!AMAZON[b.clave] - !!AMAZON[a.clave]);
+  const fichas = orden.map(l => {
     const art = el('article', 'libro-ficha');
     art.id = l.clave;
     art.innerHTML =
